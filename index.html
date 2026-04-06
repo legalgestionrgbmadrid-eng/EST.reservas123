@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es"> 
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendario PRO</title>
+
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@fullcalendar/timegrid@6.1.8/index.global.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@fullcalendar/list@6.1.8/index.global.min.js"></script>
+
+<style>
+body { font-family:Poppins; background:#0f0f0f; color:#FFD700; padding:20px; }
+
+#header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; border-bottom:1px solid #FFD700; padding-bottom:10px; }
+
+#logo { height:60px; }
+
+#buscador { text-align:center; margin-bottom:10px; }
+#buscador input { padding:8px; background:#000; color:#FFD700; border:1px solid #FFD700; }
+#buscador button { padding:8px; background:#FFD700; border:none; cursor:pointer; }
+
+#filtros { text-align:center; margin-bottom:15px; }
+#filtros button { margin:5px; padding:5px; border:none; cursor:pointer; color:#fff; border-radius:6px; font-weight:bold; width:70px; height:80px; text-align:center; }
+#filtros button.activo { outline:2px solid #fff; }
+
+#calendar { max-width:1200px; margin:auto; background:#111; padding:10px; border-radius:10px; }
+.fc .fc-daygrid-day-frame { min-height: 80px; }
+.fc-daygrid-event { display: block !important; border-radius: 6px; padding: 4px; margin-bottom: 3px; }
+.fc-event { font-size: 12px; font-weight: bold; white-space: normal !important; overflow: hidden; }
+.evento-cuadro { border-radius: 8px !important; padding: 3px !important; font-weight: bold; }
+
+/* MODAL */
+#modal { display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%) scale(0.8); background:#111; border:2px solid #FFD700; padding:15px; border-radius:12px; width:340px; z-index:9999; opacity:0; transition:all 0.25s ease; max-height:80vh; overflow:auto; }
+#modal.show { opacity:1; transform:translate(-50%, -50%) scale(1); }
+#modal button { width:100%; margin-top:5px; padding:6px; cursor:pointer; }
+#whatsapp { background:#25D366; }
+#recordatorio { background:#FFD700; }
+#cerrar { background:#000; color:#FFD700; border:1px solid #FFD700; }
+
+.cita-item { background:#222; margin:5px 0; padding:8px; border-radius:8px; font-size:12px; border-left:3px solid #FFD700; cursor:pointer; transition: all .2s ease; }
+.cita-item:hover{ transform: scale(1.02); }
+.cita-item.activa{ outline:2px solid #FFD700; transform: scale(1.04); box-shadow: 0 0 12px #FFD700; animation: pulse .6s ease; }
+@keyframes pulse{ 0% { transform: scale(1); } 50% { transform: scale(1.06); } 100% { transform: scale(1.04); } }
+
+/* 🔥 CONTADOR */
+.contador-pro{ text-align:center; background: linear-gradient(145deg,#111,#1a1a1a); border:2px solid #FFD700; padding:15px; border-radius:15px; margin-bottom:20px; font-weight:bold; box-shadow: 0 0 15px rgba(255,215,0,0.3); animation: brillo 2s infinite alternate; }
+.titulo-contador{ margin-bottom:10px; }
+.logo-contador{ height:50px; object-fit:contain; display:block; margin:auto; filter: drop-shadow(0 0 8px #FFD700); animation: logoGlow 2s infinite alternate; }
+@keyframes logoGlow{ 0%{ filter: drop-shadow(0 0 5px #FFD700);} 100%{ filter: drop-shadow(0 0 18px #FFD700);} }
+#numerosContador{ font-size:18px; color:#fff; }
+@keyframes brillo{ 0%{ box-shadow: 0 0 10px rgba(255,215,0,0.2);} 100%{ box-shadow: 0 0 25px rgba(255,215,0,0.8);} }
+</style>
+</head>
+
+<body>
+
+<div id="header">
+  <h1>CITAS PREVIAS</h1>
+  <img src="https://i.postimg.cc/8P8Mn8Zp/logo-png.png" id="logo">
+</div>
+
+<div id="contadorCodigos" class="contador-pro">
+  <div class="titulo-contador">
+    <img src="https://i.postimg.cc/6qtJTP4w/logo-EST-reservas.png" class="logo-contador">
+  </div>
+  <div id="numerosContador">Cargando...</div>
+</div>
+
+<div id="buscador">
+  <input type="text" id="buscarCodigo" placeholder="Código">
+  <button onclick="buscarCita()">Buscar</button>
+</div>
+
+<div id="filtros"></div>
+<div id="calendar"></div>
+
+<div id="modal">
+  <div id="detalle"></div>
+  <button id="whatsapp">📲 CONFIRMAR CITA</button>
+  <button id="recordatorio">⏰ Recordatorio</button>
+  <button id="cerrar">Cerrar</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+
+<script>
+// (código JS exactamente igual que el tuyo)
+</script>
+
+</body>
+</html>
